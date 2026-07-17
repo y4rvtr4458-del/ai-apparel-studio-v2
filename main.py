@@ -64,7 +64,6 @@ async def generate(
                 "print-ready apparel design."
             ),
             size="1024x1024",
-            response_format="b64_json",
             n=1,
         )
 
