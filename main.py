@@ -57,22 +57,16 @@ async def generate(
         slogan = slogan_response.choices[0].message.content.strip()
 
         image_response = client.images.generate(
-            model="dall-e-3",
-            prompt=(
-                f"Minimalist t-shirt design graphic featuring the text '{slogan}'. "
-                f"Theme: {design_prompt}. Clean vector style, white background, "
-                "print-ready apparel design."
-            ),
+            model="gpt-image-1",
+            prompt=design_prompt,
             size="1024x1024",
-            n=1,
         )
-
-        b64_image = image_response.data[0].b64_json
+        image_base64 = image_response.data[0].b64_json
         designs.append(
             f"""
             <div style="margin-bottom: 32px;">
                 <h3>{slogan}</h3>
-                <img src="data:image/png;base64,{b64_image}" alt="{slogan}" style="max-width: 100%; border-radius: 8px;">
+                <img src="data:image/png;base64,{image_base64}" alt="{slogan}" style="max-width: 100%; border-radius: 8px;">
             </div>
             """
         )
